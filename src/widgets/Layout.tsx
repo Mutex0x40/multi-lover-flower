@@ -1,4 +1,5 @@
-import { useRef } from 'react'
+import { Link, useLocation } from 'react-router'
+import { useRef, useEffect } from 'react'
 import { Menu, X, ShoppingBag, Search } from 'lucide-react'
 import { site } from '../shared/config/site'
 import { address } from '../shared/config/shop'
@@ -11,13 +12,15 @@ function Links() {
 		['/contacts/', site.contacts],
 		['/faq/', site.faq]
 	].map(([url, title]) => (
-		<a key={url} href={url}>
+		<Link key={url} to={url}>
 			{title}
-		</a>
+		</Link>
 	))
 }
 export function Header({ count }: { count: number }) {
 	const dialog = useRef<HTMLDialogElement>(null)
+	const location = useLocation()
+	useEffect(() => dialog.current?.close(), [location])
 	return (
 		<header className="wrap flex items-center justify-between gap-3 lg:gap-5">
 			<button
@@ -27,27 +30,27 @@ export function Header({ count }: { count: number }) {
 			>
 				<Menu size={32} />
 			</button>
-			<a className="flex items-center gap-2" href="/" aria-label={site.logo}>
+			<Link className="flex items-center gap-2" to="/" aria-label={site.logo}>
 				<img className="h-16" src="/logo.svg" alt="" />
 				<span className="mint text-[10px] tracking-wide whitespace-nowrap">{site.demoLabel}</span>
-			</a>
+			</Link>
 			<nav className="hidden lg:flex gap-7">
 				<Links />
 			</nav>
 			<div className="ml-auto hidden md:block text-right text-xs">
-				<a className="mint" href="/contacts/">
+				<Link className="mint" to="/contacts/">
 					{address}
-				</a>
+				</Link>
 				<p className="mt-1">{site.hours}</p>
 			</div>
-			<a aria-label={site.search} href="/catalog/?search" className="flex items-center gap-2">
+			<Link aria-label={site.search} to="/catalog/?search" className="flex items-center gap-2">
 				<Search size={20} />
 				<span className="hidden xl:inline">{site.search}</span>
-			</a>
-			<a aria-label={site.count + count} href="/cart/" className="relative mr-2">
+			</Link>
+			<Link aria-label={site.count + count} to="/cart/" className="relative mr-2">
 				<ShoppingBag size={26} />
 				<b className="badge">{count}</b>
-			</a>
+			</Link>
 			<dialog
 				ref={dialog}
 				onClick={(e) => {
@@ -62,11 +65,11 @@ export function Header({ count }: { count: number }) {
 					>
 						<X />
 					</button>
-					<a href="/">{site.home}</a>
+					<Link to="/">{site.home}</Link>
 					<Links />
-					<a href="/cart/">
+					<Link to="/cart/">
 						{site.cart} ({count})
-					</a>
+					</Link>
 				</nav>
 			</dialog>
 		</header>
@@ -75,7 +78,7 @@ export function Header({ count }: { count: number }) {
 export function Footer() {
 	return (
 		<footer className="wrap flex flex-wrap items-center justify-between gap-8 py-12">
-			<a href="/">{site.brand}</a>
+			<Link to="/">{site.brand}</Link>
 			<nav className="flex flex-wrap gap-5">
 				<Links />
 			</nav>

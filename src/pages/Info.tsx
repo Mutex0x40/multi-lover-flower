@@ -1,10 +1,13 @@
+import { pagePath } from '../app/pages'
+import { Link, useLocation } from 'react-router'
 import { site } from '../shared/config/site'
 import { order } from '../shared/config/order'
 import { address } from '../shared/config/shop'
 import { questions, sections } from '../shared/config/info'
 import { Inquiry } from '../widgets/Inquiry'
 
-export function Info({ path }: { path: string }) {
+export default function Info() {
+	const path = pagePath(useLocation().pathname)
 	if (path === '/contacts/')
 		return (
 			<>
@@ -32,9 +35,9 @@ export function Info({ path }: { path: string }) {
 					<p>{text}</p>
 				</section>
 			))}
-			<a className="btn" href="/catalog/">
+			<Link className="btn" to="/catalog/">
 				{order.choose}
-			</a>
+			</Link>
 		</div>
 	)
 }

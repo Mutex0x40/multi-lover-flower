@@ -1,3 +1,4 @@
+import { Link } from 'react-router'
 import type { BuyProps, Basket } from '../entities/useCart'
 import type { Product } from '../entities/products'
 import { Plus, Minus, Trash2 } from 'lucide-react'
@@ -26,11 +27,11 @@ export function Summary({
 					key={p.slug}
 					className="flex items-center gap-4 py-4 border-b border-white/20 flex-wrap"
 				>
-					<a href={p.url}>
+					<Link to={p.url}>
 						<img width="66" height="87" src={p.image} alt={p.name} />
-					</a>
+					</Link>
 					<div className="grow">
-						<a href={p.url}>{p.name}</a>
+						<Link to={p.url}>{p.name}</Link>
 						{checkout ? (
 							<p>
 								{cart[p.slug]} {order.quantity}
@@ -69,15 +70,15 @@ export function Summary({
 				{order.total} <span>{money(total)}</span>
 			</div>
 			{checkout ? (
-				<a href="/cart/">{order.edit}</a>
+				<Link to="/cart/">{order.edit}</Link>
 			) : (
 				<>
-					<a className="btn" href="/checkout/">
+					<Link className="btn" to="/checkout/">
 						{order.checkout}
-					</a>
-					<a className="more" href="/catalog/">
+					</Link>
+					<Link className="more" to="/catalog/">
 						{order.more}
-					</a>
+					</Link>
 				</>
 			)}
 		</div>

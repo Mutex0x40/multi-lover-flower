@@ -1,4 +1,9 @@
 import { defineConfig } from 'vite'
-import react from '@vitejs/plugin-react'
+import { reactRouter } from '@react-router/dev/vite'
 import tailwind from '@tailwindcss/vite'
-export default defineConfig({ plugins: [react(), tailwind()], preview: { port: 4173 } })
+import { origin } from './src/app/site.server.ts'
+export default defineConfig(({ isPreview }) => ({
+	plugins: isPreview ? [] : [reactRouter(), tailwind()],
+	define: { 'import.meta.env.VITE_SITE_URL': JSON.stringify(origin) },
+	...(isPreview && { build: { outDir: 'dist/client' } })
+}))

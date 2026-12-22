@@ -1,24 +1,38 @@
 {
- "slug": "lover-flower",
- "tags": ["React", "TypeScript", "Tailwind CSS", "React Hook Form"],
- "preview": "/projects/lover-flower.webp",
- "githubUrl": "https://github.com/Mutex0x40/multi-lover-flower",
- "copy": {
-   "ru": {
-     "title": "Lover Flower",
-     "task": "Превратить личный проект цветочной студии в интернет-магазин, где можно выбрать букет и пройти оформление заказа.",
-     "contribution": "Перенёс вёрстку на React и TypeScript, собрал каталог и корзину, реализовал формы заказа и обратной связи.",
-     "decisions": ["Для каждого букета генерируется HTML-страница с собственным адресом и описанием.", "В корзине сохраняются только позиции и количество. Стоимость доставки меняется вместе с суммой заказа и способом получения."],
-     "outcome": "В демоверсии покупатель может выбрать один из 24 букетов, указать получателя и время доставки, увидеть итоговую стоимость и оформить пробный заказ. Каталог и условия доставки можно адаптировать под конкретную студию.",
-     "imageAlt": "Главная Lover Flower с белой надписью на фоне букета и бирюзовой кнопкой каталога"
-   },
-   "en": {
-     "title": "Lover Flower",
-     "task": "Turn a personal florist website into a storefront where visitors can choose a bouquet and complete a demo order.",
-     "contribution": "I rebuilt the site with React and TypeScript and implemented the catalogue, cart, checkout and contact forms.",
-     "decisions": ["Each bouquet has a pre-rendered HTML page with its own URL and description.", "The cart stores only product IDs and quantities. Delivery fees update with the subtotal and fulfilment method."],
-     "outcome": "In the demo, shoppers can choose from 24 bouquets, enter recipient details, select a delivery window, review the total and place a test order. The catalogue and delivery options can be tailored to a florist’s business.",
-     "imageAlt": "Lover Flower homepage with white lettering over a bouquet and a turquoise catalogue button"
-   }
- }
+	"slug": "lover-flower",
+	"tags": [
+		"React",
+		"TypeScript",
+		"Tailwind CSS",
+		"React Hook Form"
+	],
+	"preview": "/projects/lover-flower.webp",
+	"githubUrl": "https://github.com/Mutex0x40/multi-lover-flower",
+	"copy": {
+		"ru": {
+			"title": "Lover Flower",
+			"summary": "Личный проект — интернет-магазин цветочной студии, где можно выбрать букет и оформить заказ.",
+			"task": "Превратить личный проект цветочной студии в интернет-магазин, где можно выбрать букет и пройти оформление заказа.",
+			"contribution": "Перенёс вёрстку на React и TypeScript, собрал каталог и корзину, реализовал формы заказа и обратной связи.",
+			"decisions": [
+				"У каждого букета есть прямая ссылка. Её можно отправить получателю, чтобы вместе выбрать цветы.",
+				"В корзине сохраняются только позиции и количество. Стоимость доставки меняется вместе с суммой заказа и способом получения."
+			],
+			"outcome": "В демоверсии покупатель может выбрать один из 24 букетов, указать получателя и время доставки, увидеть итоговую стоимость и оформить пробный заказ. Каталог и условия доставки можно адаптировать под конкретную студию.",
+			"imageAlt": "Главная Lover Flower с белой надписью на фоне букета и бирюзовой кнопкой каталога"
+		},
+		"en": {
+			"title": "Lover Flower",
+			"summary": "A personal project for a flower shop where visitors can choose a bouquet and place a demo order.",
+			"task": "Turn a personal florist website into a storefront where visitors can choose a bouquet and complete a demo order.",
+			"contribution": "I rebuilt the site with React and TypeScript and implemented the catalogue, cart, checkout and contact forms.",
+			"decisions": [
+				"Each bouquet has a direct link that shoppers can share with the recipient to choose flowers together.",
+				"The cart stores only product IDs and quantities. Delivery fees update with the subtotal and fulfilment method."
+			],
+			"outcome": "In the demo, shoppers can choose from 24 bouquets, enter recipient details, select a delivery window, review the total and place a test order. The catalogue and delivery options can be tailored to a florist’s business.",
+			"imageAlt": "Lover Flower homepage with white lettering over a bouquet and a turquoise catalogue button"
+		}
+	},
+	"liveUrl": "https://loverflower.netlify.app/"
 }

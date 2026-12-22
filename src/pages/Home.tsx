@@ -1,10 +1,12 @@
+import { Link, useOutletContext } from 'react-router'
 import type { BuyProps } from '../entities/useCart'
 import { Popular } from '../widgets/Popular'
 import { Inquiry } from '../widgets/Inquiry'
 import { ArrowDown, ArrowRight } from 'lucide-react'
 import { site } from '../shared/config/site'
 import { home, steps } from '../shared/config/home'
-export function Home({ add }: BuyProps) {
+export default function Home() {
+	const { add } = useOutletContext<BuyProps>()
 	return (
 		<>
 			<section className="hero">
@@ -16,14 +18,14 @@ export function Home({ add }: BuyProps) {
 						<span className="sr-only"> — {home.seo}</span>
 					</h1>
 					<p>{home.subtitle}</p>
-					<a className="btn" href="/catalog/">
+					<Link className="btn" to="/catalog/">
 						{home.action}
-					</a>
+					</Link>
 					<img src="/sign.svg" alt="" className="signature" />
 				</div>
-				<a className="down" href="#collection" aria-label={home.down}>
+				<Link className="down" to="#collection" aria-label={home.down}>
 					<ArrowDown />
-				</a>
+				</Link>
 			</section>
 			<div id="collection">
 				<Popular add={add} />
@@ -43,9 +45,9 @@ export function Home({ add }: BuyProps) {
 							</li>
 						))}
 					</ol>
-					<a className="more" href="/delivery/">
+					<Link className="more" to="/delivery/">
 						{site.delivery} <ArrowRight />
-					</a>
+					</Link>
 				</div>
 			</section>
 			<Inquiry />

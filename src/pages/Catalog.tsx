@@ -1,3 +1,4 @@
+import { useOutletContext, useSearchParams } from 'react-router'
 import type { BuyProps } from '../entities/useCart'
 import { useState, useEffect, useRef } from 'react'
 import { catalog } from '../shared/config/catalog'
@@ -6,15 +7,17 @@ import { Cards } from '../widgets/Cards'
 import { products } from '../entities/products'
 const prices = products.map((p) => p.price),
 	maximum = Math.max(...prices)
-export function Catalog({ add }: BuyProps) {
+export default function Catalog() {
+	const { add } = useOutletContext<BuyProps>()
 	const [q, query] = useState(''),
 		[type, filter] = useState(catalog.all),
 		[sort, order] = useState('0'),
 		[max, limit] = useState(maximum)
+	const [params] = useSearchParams()
 	const search = useRef<HTMLInputElement>(null)
 	useEffect(() => {
-		if (new URLSearchParams(location.search).has('search')) search.current?.focus()
-	}, [])
+		if (params.has('search')) search.current?.focus()
+	}, [params])
 	const items = products
 		.filter(
 			(p) =>

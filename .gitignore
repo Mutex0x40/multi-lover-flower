@@ -1,7 +1,7 @@
 node_modules/
 build/
 dist/
-.ssr/
+.react-router/
 .netlify/
 .env*
 test-results/

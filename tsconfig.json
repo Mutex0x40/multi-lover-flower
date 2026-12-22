@@ -6,6 +6,7 @@
 		"jsx": "react-jsx",
 		"strict": true,
 		"noEmit": true,
+		"allowImportingTsExtensions": true,
 		"skipLibCheck": true,
 		"noUnusedLocals": true,
 		"noUnusedParameters": true,
@@ -13,5 +14,5 @@
 		"types": ["vite/client", "node"],
 		"isolatedModules": true
 	},
-	"include": ["src", "vite.config.ts", "tests"]
+	"include": ["src", "vite.config.ts", "react-router.config.ts", "tests"]
 }

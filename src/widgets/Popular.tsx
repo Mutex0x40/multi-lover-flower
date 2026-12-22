@@ -1,3 +1,4 @@
+import { Link } from 'react-router'
 import type { BuyProps } from '../entities/useCart'
 import { useState } from 'react'
 import { ArrowLeft, ArrowRight } from 'lucide-react'
@@ -25,9 +26,9 @@ export function Popular({ add }: BuyProps) {
 				</div>
 			</div>
 			<Cards items={[...products, ...products].slice(start, start + 3)} add={add} />
-			<a className="more" href="/catalog/">
+			<Link className="more" to="/catalog/">
 				{home.all} <ArrowRight />
-			</a>
+			</Link>
 		</section>
 	)
 }

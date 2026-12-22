@@ -2,7 +2,20 @@ import { chromium } from 'playwright'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import { preview } from 'vite'
-const server = await preview({ preview: { host: '127.0.0.1', port: 4381, strictPort: true } })
+const paths = [
+	...fs.readFileSync('dist/client/sitemap.xml', 'utf8').matchAll(/<loc>(.*?)<\/loc>/g)
+].map((m) => new URL(m[1]).pathname)
+assert.ok(paths.includes('/') && paths.includes('/catalog/'))
+for (const path of paths) {
+	const html = fs.readFileSync('dist/client' + path + 'index.html', 'utf8')
+	assert.match(html, /<h1[ >]/, 'Missing prerendered heading for ' + path)
+	assert.match(html, /<link rel="canonical"/)
+}
+const server = await preview({
+	configFile: false,
+	build: { outDir: 'dist/client' },
+	preview: { host: '127.0.0.1', port: 4381, strictPort: true }
+})
 const errors: string[] = []
 const b = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH })
 try {
@@ -47,7 +60,7 @@ try {
 				)
 				assert.equal(
 					new Set(urls).size,
-					fs.readdirSync('dist/bouquets').filter((name) => name.endsWith('.webp')).length
+					fs.readdirSync('dist/client/bouquets').filter((name) => name.endsWith('.webp')).length
 				)
 				console.log(width, urls.length, 'catalogue images decoded')
 			}
@@ -83,11 +96,7 @@ try {
 			const n = await p.evaluate(() => document.documentElement.scrollWidth)
 			assert.ok(n <= width, p.url() + ' width ' + n + ' > ' + width)
 		}
-		for (const [i, path] of [
-			...fs.readFileSync('dist/sitemap.xml', 'utf8').matchAll(/<loc>(.*?)<\/loc>/g)
-		]
-			.map((m) => new URL(m[1]).pathname)
-			.entries()) {
+		for (const [i, path] of paths.entries()) {
 			await go(path)
 			assert.ok(await p.getByText('Демо-магазин', { exact: true }).isVisible())
 			assert.equal(await p.locator('h1').count(), 1)
@@ -98,6 +107,10 @@ try {
 			if (i === 0 && width === 320) {
 				await p.getByLabel('Меню').click()
 				await p.getByLabel('Закрыть').click()
+				await p.getByLabel('Меню').click()
+				await p.locator('dialog').getByText('Каталог', { exact: true }).click()
+				await p.waitForURL('**/catalog/')
+				await p.locator('dialog').waitFor({ state: 'hidden' })
 			}
 		}
 		await go('/404.html')
@@ -119,17 +132,27 @@ try {
 		await p.getByText('Сухоцветы', { exact: true }).click()
 		assert.equal(await p.locator('article').count(), 3)
 		await p.locator('select').selectOption('-1')
+		const documentStart = await p.evaluate(() => performance.timeOrigin)
 		await p.locator('article').first().locator('a').click()
 		await p.getByRole('heading', { name: 'Букет «Индиго»' }).waitFor()
+		assert.equal(await p.evaluate(() => performance.timeOrigin), documentStart)
+		assert.match(await p.title(), /Индиго/)
+		assert.ok(
+			(await p.locator('link[rel=canonical]').getAttribute('href'))?.endsWith('/catalog/indigo/')
+		)
 		await p.getByText('В корзину', { exact: true }).click()
 		await p.getByText('В корзине · перейти').click()
 		await p.getByLabel('Удалить Индиго').click()
+		assert.equal(await p.evaluate(() => performance.timeOrigin), documentStart)
+		assert.equal(await p.locator('link[rel=canonical]').count(), 0)
+		assert.equal(await p.locator('meta[name=robots]').getAttribute('content'), 'noindex')
 		await p.getByText('Корзина пока пуста').waitFor()
 		await go('/catalog/?search')
 		await p.locator('input[type=search]').fill('Облако')
 		assert.equal(await p.locator('article').count(), 1)
 		await p.getByText('В корзину', { exact: true }).click()
 		await p.getByText('В корзине · перейти').click()
+		await p.getByLabel('Увеличить Облако').waitFor()
 		await p.reload()
 		await p.getByLabel('Увеличить Облако').click()
 		await p.getByText('170 BYN').first().waitFor()

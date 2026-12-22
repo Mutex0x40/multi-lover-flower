@@ -1,3 +1,4 @@
+import { Link } from 'react-router'
 import type { BuyProps } from '../entities/useCart'
 import type { Product as ProductData } from '../entities/products'
 import { useState } from 'react'
@@ -6,9 +7,9 @@ import { catalog } from '../shared/config/catalog'
 export function Buy({ product, add }: BuyProps & { product: ProductData }) {
 	const [added, setAdded] = useState(false)
 	return added ? (
-		<a className="btn" href="/cart/">
+		<Link className="btn" to="/cart/">
 			<Check size={17} /> {catalog.added}
-		</a>
+		</Link>
 	) : (
 		<button
 			className="btn outline-btn"

@@ -1,3 +1,4 @@
+import { Link, useOutletContext, useMatch } from 'react-router'
 import { Check } from 'lucide-react'
 import { useState } from 'react'
 import { useForm } from 'react-hook-form'
@@ -10,7 +11,9 @@ import { simulate } from '../shared/demo'
 import type { Checkout, Receipt } from '../shared/formTypes'
 import { Submit } from '../shared/ui/Fields'
 import { Summary } from '../widgets/Summary'
-export function Cart({ checkout, cart, add, clear }: CartState & { checkout: boolean }) {
+export default function Cart() {
+	const { cart, add, clear } = useOutletContext<CartState>()
+	const checkout = !!useMatch('/checkout')
 	const form = useForm<Checkout>({
 		defaultValues: { method: 'delivery', pay: 'card' },
 		shouldUnregister: true
@@ -29,9 +32,9 @@ export function Cart({ checkout, cart, add, clear }: CartState & { checkout: boo
 					{order.total} {money(receipt.total)}
 				</p>
 				<p>{order.notice}</p>
-				<a className="btn" href="/catalog/">
+				<Link className="btn" to="/catalog/">
 					{order.back}
-				</a>
+				</Link>
 			</div>
 		)
 	if (!cart) return <p>{order.loading}</p>
@@ -40,9 +43,9 @@ export function Cart({ checkout, cart, add, clear }: CartState & { checkout: boo
 		return (
 			<>
 				<p className="mb-6">{order.empty}</p>
-				<a className="btn" href="/catalog/">
+				<Link className="btn" to="/catalog/">
 					{order.choose}
-				</a>
+				</Link>
 			</>
 		)
 	const subtotal = items.reduce((sum, p) => sum + p.price * cart[p.slug], 0)

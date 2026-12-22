@@ -38,3 +38,8 @@ export const pages: Record<string, [string, string]> = {
 	)
 }
 export const hidden = ['/cart/', '/checkout/', '/404/']
+
+export function pagePath(pathname: string) {
+	const path = pathname.endsWith('/') ? pathname : pathname + '/'
+	return Object.hasOwn(pages, path) ? path : '/404/'
+}
