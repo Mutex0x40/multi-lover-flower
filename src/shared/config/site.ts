@@ -1,0 +1,21 @@
+export const site = {
+	logo: 'Lover Flower — главная',
+	menu: 'Меню',
+	hours: 'Ежедневно с 10:00 до 21:00',
+	search: 'Поиск',
+	close: 'Закрыть',
+	home: 'Главная',
+	catalog: 'Каталог',
+	faq: 'FAQ',
+	demoLabel: 'Демо-магазин',
+	demo: 'Проект для портфолио mutex. Реальные заказы не принимаются.',
+	storage: 'Для корзины разрешите хранение данных сайта.',
+	brand: 'Lover Flower',
+	first: 'Lover',
+	second: 'Flower',
+	cart: 'Корзина',
+	count: 'Корзина, товаров ',
+	delivery: 'Доставка и оплата',
+	about: 'О нас',
+	contacts: 'Контакты'
+}
